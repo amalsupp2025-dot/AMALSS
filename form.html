@@ -42,6 +42,7 @@ footer{text-align:center;color:#89958e;font-size:12px;margin-top:18px}@media(max
 const form=document.getElementById('survey'),send=document.getElementById('send'),content=document.getElementById('formContent'),success=document.getElementById('success'),frame=document.getElementById('hiddenFrame');let pending=false;
 function validate(){let first=null;document.querySelectorAll('.field').forEach(s=>{let ok=!!form.querySelector('input[name="'+s.dataset.name+'"]:checked');s.classList.toggle('invalid',!ok);if(!ok&&!first)first=s});if(first)first.scrollIntoView({behavior:'smooth',block:'center'});return !first}
 form.addEventListener('change',e=>{if(e.target.type==='radio')e.target.closest('.field').classList.remove('invalid')});
+  
 form.addEventListener('submit',e=>{if(!validate()){e.preventDefault();return}pending=true;send.disabled=true;send.textContent='جارٍ الإرسال…'});
 frame.addEventListener('load',()=>{if(!pending)return;pending=false;content.style.display='none';success.classList.add('show')});
 document.getElementById('again').addEventListener('click',()=>{form.reset();document.querySelectorAll('.field').forEach(s=>s.classList.remove('invalid'));success.classList.remove('show');content.style.display='';send.disabled=false;send.textContent='إرسال الإجابات ←';window.scrollTo({top:0,behavior:'smooth'})});
